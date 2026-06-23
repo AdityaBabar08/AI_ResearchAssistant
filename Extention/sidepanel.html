@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo-wrapper">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>Research Assistant</h1>
+          <span class="header-subtitle">AI-Powered Analysis</span>
+        </div>
+      </div>
+      <div class="status" id="status">
+        <span class="status-dot"></span>
+        <span class="status-text">Ready</span>
+      </div>
+    </header>
+
+    <section class="input-section">
+      <div class="input-wrapper">
+        <textarea
+          id="contentInput"
+          placeholder="Paste your text here..."
+          rows="6"
+        ></textarea>
+        <div class="input-actions">
+          <button id="refreshBtn" class="btn-icon-only" title="Reload text from page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 4v6h6M23 20v-6h-6"/>
+              <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
+            </svg>
+          </button>
+          <button id="clearBtn" class="btn-icon-only" title="Clear input">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18"/>
+              <path d="M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="source-info" id="sourceInfo" hidden>
+          <span class="source-info-dot"></span>
+          <span class="source-info-text"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="summarizeBtn" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h12"/>
+        </svg>
+        Summarize
+      </button>
+      <button id="suggestBtn" class="btn btn-secondary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+        Suggest
+      </button>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="output-section" id="outputSection">
+      <div class="output-header">
+        <span class="output-label">Output</span>
+        <span class="output-type" id="outputType"></span>
+      </div>
+
+      <div class="loading" id="loading" hidden>
+        <div class="spinner">
+          <div class="spinner-ring"></div>
+        </div>
+        <div class="loading-text">
+          <p class="loading-title">Processing your request</p>
+          <p class="loading-subtitle">Consulting Gemini AI...</p>
+        </div>
+      </div>
+
+      <div class="error" id="error" hidden>
+        <div class="error-icon-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+        </div>
+        <p class="error-message" id="errorMessage"></p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="result-content" id="resultContent"></div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <p class="empty-title">Ready to assist</p>
+        <p class="empty-subtitle">Paste text and choose an action</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-text">Powered by</span>
+      <svg class="gemini-icon" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 0C8 0 8 4 4 8C8 8 8 12 8 16C8 12 12 8 8 8C12 4 8 0 8 0Z"/>
+      </svg>
+      <span class="footer-brand">Gemini AI</span>
+    </footer>
+
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
