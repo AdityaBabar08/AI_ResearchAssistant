@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 @CrossOrigin(origins = "*")
 @AllArgsConstructor
 public class ResearchController {
-    private final ResearchService researchService;
+    private final AiProvider aiProvider;
 
     @PostMapping("/process")
     public ResponseEntity<String> processContent(@RequestBody ResearchRequest request) {
-        String result = researchService.processContent(request);
+        String result = aiProvider.processContent(request);
 
         return ResponseEntity.ok(result);
     }

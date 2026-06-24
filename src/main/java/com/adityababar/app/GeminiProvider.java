@@ -3,13 +3,15 @@ package com.adityababar.app;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import tools.jackson.databind.ObjectMapper;
 
 @Service
-public class ResearchService {
+@ConditionalOnProperty(name = "ai.provider", havingValue = "gemini", matchIfMissing = true)
+public class GeminiProvider implements AiProvider {
 
     @Value("${gemini.api.url}")
     private String geminiApiUrl;
@@ -19,14 +21,14 @@ public class ResearchService {
     private final WebClient webClient;
     private final ObjectMapper objectMapper;
 
-    public ResearchService(WebClient.Builder webClientBuilder, ObjectMapper objectMapper) {
+    public GeminiProvider(WebClient.Builder webClientBuilder, ObjectMapper objectMapper) {
         this.webClient = webClientBuilder.build();
         this.objectMapper = objectMapper;
     }
 
+    @Override
     public String processContent(ResearchRequest request) {
-
-        String prompt = BuildPrompt(request);
+        String prompt = buildPrompt(request);
         Map<String, Object> requestBody = Map.of(
             "contents", new Object[]{
                 Map.of("parts", new Object[]{
@@ -42,7 +44,6 @@ public class ResearchService {
                         .bodyToMono(String.class)
                         .block();
 
-
         return extractTextFromResponse(response);
     }
 
@@ -51,7 +52,7 @@ public class ResearchService {
             GeminiResponse geminiResponse = objectMapper.readValue(response, GeminiResponse.class);
             if (geminiResponse.getCandidates() != null && !geminiResponse.getCandidates().isEmpty()) {
                 GeminiResponse.Candidate firstCandidate = geminiResponse.getCandidates().get(0);
-                if (firstCandidate.getContent() != null 
+                if (firstCandidate.getContent() != null
                     && firstCandidate.getContent().getParts() != null
                     && !firstCandidate.getContent().getParts().isEmpty()) {
                     return firstCandidate.getContent().getParts().get(0).getText();
@@ -59,12 +60,11 @@ public class ResearchService {
             }
             return "Error: Unexpected response structure from Gemini API";
         } catch (Exception e) {
-            return "Error parsing: " + e.getMessage(); 
+            return "Error parsing: " + e.getMessage();
         }
-        // return null;
     }
 
-    private String BuildPrompt(ResearchRequest request) {
+    static String buildPrompt(ResearchRequest request) {
         StringBuilder prompt = new StringBuilder();
         switch (request.getOperation()) {
             case "Summarize":
